@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Rumana</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* intro */
+#intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  font-weight:bold;
+  z-index:999;
+  animation:fadeIntro 3s forwards;
+}
+
+@keyframes fadeIntro{
+  0%{opacity:1}
+  100%{opacity:0; visibility:hidden}
+}
+
+/* glow bg */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle,#ff4d6d,black);
+  animation: pulse 3s infinite;
+  z-index:-1;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+/* main */
+.box{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+/* text */
+.type{
+  font-size:32px;
+  min-height:80px;
+  text-shadow:0 0 20px black;
+}
+
+/* buttons */
+button{
+  padding:14px 22px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.yes{background:#ff4d6d; color:white;}
+.no{background:black; color:white;}
+
+.hidden{display:none}
+
+/* hearts */
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-10vh)}
+}
+
+/* YES explosion */
+.burst{
+  position:fixed;
+  font-size:30px;
+  animation:boom 1.4s forwards;
+}
+
+@keyframes boom{
+  0%{transform:scale(0)}
+  100%{transform:scale(3); opacity:0}
+}
+
+/* final */
+.final{
+  font-size:26px;
+  max-width:700px;
+  line-height:1.6;
+  text-shadow:0 0 25px #ff4d6d;
+  padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">RUMANA ❤️</div>
+<div class="bg"></div>
+
+<div class="box">
+
+  <div id="page1">
+    <div class="type" id="t1"></div>
+    <button class="yes" onclick="next()">Yes 💖</button>
+    <button class="no" onclick="noClick()">No 💔</button>
+  </div>
+
+  <div id="page2" class="hidden">
+    <div class="type" id="t2"></div>
+    <button class="yes" onclick="next2()">Next</button>
+  </div>
+
+  <div id="page3" class="hidden">
+    <div class="type" id="t3"></div>
+    <button class="yes" onclick="next3()">Next</button>
+  </div>
+
+  <div id="page4" class="hidden">
+    <div class="type" id="t4"></div>
+    <button class="yes" onclick="next4()">Next</button>
+  </div>
+
+  <div id="page5" class="hidden">
+    <div class="final">
+      Hey my Gulab Jamun ❤️<br><br>
+      I love you so much.<br>
+      I’m really sorry for hurting you the other day.<br>
+      You mean more to me than words, ego, or pride.<br><br>
+      I didnt handle my emotion properly,and ended up hurting u, which i never wanted. Im really sorry.<br>
+      Please give me a chance.I promise i wont hurt u ever again. love youuu🥺💖
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+/* hearts */
+for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+
+/* music (starts on tap) */
+let music = new Audio("https://cdn.pixabay.com/download/audio/2023/03/08/audio_2f4f2c8c9e.mp3");
+music.loop = true;
+
+document.body.addEventListener("click",()=>{
+  music.play();
+});
+
+/* typing */
+function typeText(id,text,speed=40){
+  let i=0;
+  let el=document.getElementById(id);
+
+  function run(){
+    if(i<text.length){
+      el.innerHTML += text[i];
+      i++;
+      setTimeout(run,speed);
+    }
+  }
+  run();
+}
+
+typeText("t1","Hey... don’t go yet ❤️");
+typeText("t2","I know I messed up...");
+typeText("t3","I didn’t mean to hurt you.");
+typeText("t4","But you still matter to me a lot... i love u baby girl.");
+
+function next(){swap("page1","page2")}
+function next2(){swap("page2","page3")}
+function next3(){swap("page3","page4")}
+function next4(){swap("page4","page5")}
+
+function swap(a,b){
+  document.getElementById(a).classList.add("hidden");
+  document.getElementById(b).classList.remove("hidden");
+}
+
+/* NO button */
+function noClick(){
+  document.querySelector(".no").style.display="none";
+
+  let msg=document.createElement("div");
+  msg.innerHTML="🥺💔 please... don’t close this door on me oyyy 1 chance plzzz";
+  msg.style.fontSize="22px";
+  msg.style.marginTop="20px";
+  document.getElementById("page1").appendChild(msg);
+}
+
+/* YES explosion */
+document.querySelector(".yes").addEventListener("click",()=>{
+  for(let i=0;i<30;i++){
+    let e=document.createElement("div");
+    e.className="burst";
+    e.innerHTML="💖";
+    e.style.left=Math.random()*100+"vw";
+    e.style.top=Math.random()*100+"vh";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),1400);
+  }
+});
+
+</script>
+
+</body>
+</html>
